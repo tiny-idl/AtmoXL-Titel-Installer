@@ -30,10 +30,7 @@ namespace inst::ui {
         }
         if (!appletFinished && appletGetAppletType() == AppletType_LibraryApplet) {
             tin::data::NUM_BUFFER_SEGMENTS = 2;
-            if (menuLoaded) {
-                inst::ui::appletFinished = true;
-                mainApp->CreateShowDialog("main.applet.title"_lang, "main.applet.desc"_lang, {"common.ok"_lang}, true);
-            } 
+            inst::ui::appletFinished = true;
         } else if (!appletFinished) {
             inst::ui::appletFinished = true;
             tin::data::NUM_BUFFER_SEGMENTS = 128;
