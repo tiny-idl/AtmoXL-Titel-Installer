@@ -9,7 +9,7 @@ jobs:
     container: devkitpro/devkita64:latest
 
     steps:
-    - uses: actions/checkout@master
+    - uses: actions/checkout@v4
       with:
         submodules: recursive
 
@@ -21,13 +21,16 @@ jobs:
     - name: Silence all git safe directory warnings
       run: git config --system --add safe.directory '*'
 
-    - name: Checkout latest libnx commit
+    - name: Checkout pinned libnx revision
       run: |
         git clone --recurse-submodules https://github.com/switchbrew/libnx.git
+        git -C libnx checkout 846b36ed45ee65afaafc683edc77cb115b58c689
+        git -C libnx submodule update --init --recursive
 
-    - name: Checkout latest libusbhsfs commit
+    - name: Checkout pinned libusbhsfs revision
       run: |
         git clone https://github.com/DarkMatterCore/libusbhsfs.git
+        git -C libusbhsfs checkout 3b897ed6a79c910aa3f13693f17b80afb802b3b5
 
     - name: Set workspace permissions
       run: chmod 777 -R "$GITHUB_WORKSPACE"
@@ -46,7 +49,7 @@ jobs:
       run: |
         make -j$(nproc)
 
-    - uses: actions/upload-artifact@master
+    - uses: actions/upload-artifact@v4
       with:
         name: AtmoXL-Titel-Installer
         path: AtmoXL-Titel-Installer.nro
